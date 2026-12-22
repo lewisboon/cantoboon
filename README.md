@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Cantoboon
 
-## Getting Started
+A free Cantonese dictionary for complete beginners, with a public API.
 
-First, run the development server:
+This is an early version with 25 placeholder words. It has no audio or sign-in yet.
+
+## Run it
+
+Needs Node 22.13 or later.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev             # ordinary Node server on http://localhost:3000
+npm run dev:cloudflare  # the same site inside Cloudflare's local simulator
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy to Cloudflare
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+GitHub Actions does this. Each pull request gets its own link, posted as a comment, and `main`
+goes live. Until the two secrets below exist, the deploy step is skipped.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+1. Create a [Cloudflare account](https://dash.cloudflare.com/sign-up) and open **Workers & Pages**
+   once, so that it gives you a `workers.dev` address.
+2. Create an [API token](https://dash.cloudflare.com/profile/api-tokens) from the
+   **Edit Cloudflare Workers** template, and add the permission **Account > D1 > Edit**.
+3. In this repository, open **Settings > Secrets and variables > Actions** and add
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-## Learn More
+The databases are created on the first deploy. Pull requests share one preview database, which is
+separate from the live one. Preview links are public to anyone who has the address.
 
-To learn more about Next.js, take a look at the following resources:
+## Moving to another host
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Only `src/platform/` knows where the site is running. To move:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+- **Any server or container host:** use the `Dockerfile`, or `npm run seed && npm start`. It runs
+  the same site on a SQLite file set by `DATABASE_PATH`, and tests run on this version.
+- **Another database:** implement the one-method `Database` interface in `src/platform/types.ts`.
+  Queries and the table layout avoid SQLite-only features. PostgreSQL would need `?` placeholders
+  rewritten as `$1`, `$2`, and has not been tested.
+- **The data:** `wrangler d1 export` downloads a Cloudflare database as SQL.
 
-## Deploy on Vercel
+Rules that keep this true: no Cloudflare imports outside `src/platform/cloudflare.ts`, and entry
+IDs never change. User accounts should follow the same rules, with users, favourites and lists in
+our own tables under our own user IDs.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Layout
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+| Path | What it does |
+|---|---|
+| `src/pages.tsx` | The web pages |
+| `src/api.ts` | The public API, under `/api/v1` |
+| `src/dictionary.ts` | Search and lookups |
+| `src/romanisation.ts`, `src/terms.ts` | The spellings that find each word |
+| `src/platform/` | Everything specific to a host |
+| `data/`, `scripts/build-seed.ts` | Sample words, and the script that loads them |

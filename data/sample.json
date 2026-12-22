@@ -1,0 +1,36 @@
+{
+  "source": {
+    "id": "sample",
+    "name": "Cantoboon sample words",
+    "licence": "Placeholder data for testing. Not licensed for reuse.",
+    "credit": "Cantoboon sample words (placeholder data for testing)",
+    "url": null
+  },
+  "entries": [
+    ["多謝", "多谢", "do1 ze6", null, ["thank you (for a gift or compliment)", "thanks"], [["多謝你份禮物。", "do1 ze6 nei5 fan6 lai5 mat6.", "Thank you for the present."]]],
+    ["唔該", "唔该", "m4 goi1", "spoken", ["thank you (for a service or small favour)", "please", "excuse me"], [["唔該，埋單。", "m4 goi1, maai4 daan1.", "The bill, please."]]],
+    ["你好", "你好", "nei5 hou2", null, ["hello"], []],
+    ["早晨", "早晨", "zou2 san4", null, ["good morning"], []],
+    ["拜拜", "拜拜", "baai1 baai3", "spoken", ["goodbye", "bye"], []],
+    ["對唔住", "对唔住", "deoi3 m4 zyu6", "spoken", ["sorry", "to apologise"], [["對唔住，我遲到。", "deoi3 m4 zyu6, ngo5 ci4 dou3.", "Sorry I'm late."]]],
+    ["唔好意思", "唔好意思", "m4 hou2 ji3 si1", "spoken", ["excuse me", "sorry (for something small)"], []],
+    ["係", "系", "hai6", "spoken", ["to be", "yes"], [["我係學生。", "ngo5 hai6 hok6 saang1.", "I am a student."]]],
+    ["唔係", "唔系", "m4 hai6", "spoken", ["no", "is not"], []],
+    ["我", "我", "ngo5", null, ["I", "me"], []],
+    ["你", "你", "nei5", null, ["you"], []],
+    ["食", "食", "sik6", "spoken", ["to eat"], [["你食咗飯未呀？", "nei5 sik6 zo2 faan6 mei6 aa3?", "Have you eaten yet?"]]],
+    ["飲", "饮", "jam2", "spoken", ["to drink"], [["你想飲咩呀？", "nei5 soeng2 jam2 me1 aa3?", "What would you like to drink?"]]],
+    ["飯", "饭", "faan6", null, ["cooked rice", "meal"], []],
+    ["水", "水", "seoi2", null, ["water"], []],
+    ["茶", "茶", "caa4", null, ["tea"], []],
+    ["飲茶", "饮茶", "jam2 caa4", null, ["to go for dim sum", "to drink tea"], [["我哋去飲茶啦。", "ngo5 dei6 heoi3 jam2 caa4 laa1.", "Let's go for dim sum."]]],
+    ["已經", "已经", "ji5 ging1", null, ["already"], [["我已經食咗。", "ngo5 ji5 ging1 sik6 zo2.", "I have already eaten."]]],
+    ["經已", "经已", "ging1 ji5", null, ["already"], []],
+    ["靚", "靓", "leng3", "spoken", ["beautiful", "pretty"], []],
+    ["香港", "香港", "hoeng1 gong2", null, ["Hong Kong"], []],
+    ["廣東話", "广东话", "gwong2 dung1 waa2", "spoken", ["Cantonese (language)"], [["我學緊廣東話。", "ngo5 hok6 gan2 gwong2 dung1 waa2.", "I am learning Cantonese."]]],
+    ["幾多錢", "几多钱", "gei2 do1 cin2", "spoken", ["how much money", "how much does it cost"], [["呢個幾多錢？", "ni1 go3 gei2 do1 cin2?", "How much is this?"]]],
+    ["洗手間", "洗手间", "sai2 sau2 gaan1", null, ["toilet", "bathroom"], [["洗手間喺邊度？", "sai2 sau2 gaan1 hai2 bin1 dou6?", "Where is the toilet?"]]],
+    ["廁所", "厕所", "ci3 so2", null, ["toilet"], []]
+  ]
+}

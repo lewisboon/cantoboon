@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cantoboon",
+  "main": "src/platform/cloudflare.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": { "directory": "./public" },
+  // Database IDs here are placeholders for local use. scripts/deploy-cloudflare.ts
+  // finds or creates the real databases and fills their IDs in at deploy time.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cantoboon",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }
+  ],
+  // Every pull request shares one preview database, kept apart from the live one.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "cantoboon-preview",
+        "database_id": "00000000-0000-0000-0000-000000000000"
+      }
+    ]
+  }
+}
